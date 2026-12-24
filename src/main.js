@@ -32,6 +32,7 @@ if (route === "/admin") {
   const generateButton = form.querySelector('button[type="submit"]');
   const downloadButton = document.querySelector("#download-pass");
   const printButton = document.querySelector("#print-pass");
+  const linkedinButton = document.querySelector("#linkedin-share");
   const newPassButton = document.querySelector("#new-pass");
   const photoInput = document.querySelector("#attendee-photo");
   const photoControls = document.querySelector("#photo-controls");
@@ -40,6 +41,26 @@ if (route === "/admin") {
   const photoY = document.querySelector("#photo-y");
   let photoUrl = "";
   let localPass = null;
+  let currentAttendee = null;
+
+  function buildLinkedInPostText(attendee) {
+    const orgLine = attendee?.organization ? ` (${attendee.organization})` : "";
+    const passLine = attendee?.registrationId ? `Pass ID: ${attendee.registrationId}\n` : "";
+    const siteUrl = window.location.origin;
+    return [
+      `Excited to share that I've generated my official participant pass for Cloudnativechaos: From Classroom to Production! 🚀`,
+      ``,
+      `Attendee: ${attendee?.name || "Participant"}${orgLine}`,
+      `${passLine}📅 04 January 2027 · 10:00 AM – 03:00 PM`,
+      `📍 McDonald's, Kothrud Depot · Pune, Maharashtra`,
+      ``,
+      `Co-hosted by AWS Student Builder Group (AWS SBG) & Cloud Native Chaos Pune, with XchangeHub as our Official Streaming Partner.`,
+      `Get your pass: ${siteUrl}/pass`,
+      `Virtual RSVP: https://app.xchangehub.in/?event=75a29de6-45e4-4232-942e-04ff5e5b736b`,
+      ``,
+      `#CloudNativeChaos #FromClassroomToProduction #AWSSBG #CloudNative #XchangeHub #PuneTech`,
+    ].join("\n");
+  }
 
   function showPass(svgMarkup = "") {
     const image = document.createElement("img");
@@ -52,6 +73,7 @@ if (route === "/admin") {
     preview.replaceChildren(image);
     downloadButton.disabled = false;
     printButton.disabled = false;
+    linkedinButton.disabled = false;
     newPassButton.hidden = false;
     document.querySelector(".preview-section").hidden = false;
   }
@@ -111,6 +133,7 @@ if (route === "/admin") {
           photoX: photoX.value,
           photoY: photoY.value,
         });
+        currentAttendee = { name, organization, registrationId: localPass.registrationId };
         form.hidden = true;
         document.querySelector(".privacy-note").hidden = true;
         message.textContent = `Pass ${localPass.registrationId} is ready for ${name}.`;
@@ -120,6 +143,7 @@ if (route === "/admin") {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Registration could not be completed.");
       localPass = null;
+      currentAttendee = result.attendee;
       form.hidden = true;
       document.querySelector(".privacy-note").hidden = true;
       message.textContent = `You're registered, ${result.attendee.name}. Pass ${result.attendee.registrationId} is ready.`;
@@ -141,6 +165,17 @@ if (route === "/admin") {
     window.location.assign("/api/me/pass.png?download=1");
   });
   printButton.addEventListener("click", () => window.print());
+  linkedinButton.addEventListener("click", async () => {
+    const postText = buildLinkedInPostText(currentAttendee);
+    try {
+      await navigator.clipboard?.writeText(postText);
+      message.textContent = "LinkedIn post description copied! Opening LinkedIn—attach your downloaded pass PNG.";
+    } catch {
+      message.textContent = "Opening LinkedIn with your auto-generated post description.";
+    }
+    const shareUrl = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(postText)}`;
+    window.open(shareUrl, "_blank", "noopener,noreferrer");
+  });
 
   fetch("/api/me")
     .then(async (response) => {
@@ -154,6 +189,7 @@ if (route === "/admin") {
         document.querySelector(".preview-section").hidden = true;
         return;
       }
+      currentAttendee = attendee;
       form.hidden = true;
       document.querySelector(".privacy-note").hidden = true;
       message.textContent = `Welcome back, ${attendee.name}. Your saved pass is ready.`;
