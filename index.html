@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101827" />
+    <meta name="description" content="Register for Cloudnativechaos: From Classroom to Production, 4 January 2027 in Pune." />
+    <title>Cloudnativechaos | Get Your Event Pass</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <main class="generator">
+      <section class="editor" aria-labelledby="page-title">
+        <div class="home-brand" aria-label="Cloudnativechaos">
+          <img src="/assets/brand/aws.png" alt="AWS" />
+          <img src="/assets/brand/tag.png" alt="Cloudnativechaos — From Classroom to Production" />
+        </div>
+        <p class="eyebrow">CLOUDNATIVECHAOS <span></span> PUNE 2027</p>
+        <h1 id="page-title">From Classroom<br /><em>to Production</em></h1>
+        <p class="intro">Bridge the gap between learning and real-world cloud engineering. Register for the Cloudnativechaos event and get your participant pass.</p>
+        <div class="event-details" aria-label="Event details">
+          <span><strong>4 January 2027</strong> · 10:00 AM–3:00 PM</span>
+          <span>McDonald's, Kothrud Depot · Pune</span>
+        </div>
+
+        <form id="attendee-form">
+          <label for="attendee-name">Full name</label>
+          <input id="attendee-name" name="name" type="text" autocomplete="name" placeholder="Enter your full name" maxlength="80" required />
+
+          <label for="attendee-email">Email address</label>
+          <input id="attendee-email" name="email" type="email" autocomplete="email" placeholder="attendee@example.com" maxlength="120" required />
+
+          <label for="attendee-organization">Organization / college <span class="optional">(optional)</span></label>
+          <input id="attendee-organization" name="organization" type="text" autocomplete="organization" placeholder="Organization or college" maxlength="120" />
+
+          <label for="attendee-photo">Participant photo <span class="optional">(required)</span></label>
+          <input id="attendee-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required />
+          <div id="photo-controls" class="photo-controls" hidden>
+            <div class="photo-preview-wrap"><img id="photo-preview" alt="Participant photo preview" /></div>
+            <label for="photo-x">Horizontal crop</label>
+            <input id="photo-x" name="photoX" type="range" min="0" max="100" value="50" />
+            <label for="photo-y">Vertical crop</label>
+            <input id="photo-y" name="photoY" type="range" min="0" max="100" value="50" />
+            <span id="photo-hint" class="photo-hint">Use the sliders to position your photo in the circular frame.</span>
+          </div>
+
+          <button type="submit" class="generate-button">Register &amp; get your pass <span aria-hidden="true">↗</span></button>
+        </form>
+
+        <p class="privacy-note"><span aria-hidden="true">●</span> Your registration is stored securely to keep your pass available after refresh.</p>
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        <a class="admin-link" href="/admin">Organizer sign in <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="preview-section" aria-labelledby="preview-title" hidden>
+        <div class="preview-heading">
+          <div>
+            <p class="eyebrow">PASS PREVIEW</p>
+            <h2 id="preview-title">Individual attendee pass</h2>
+          </div>
+          <div class="preview-actions">
+            <button id="download-pass" class="download-button" type="button" disabled>Download PNG</button>
+            <button id="print-pass" class="print-button" type="button" disabled>Print</button>
+          </div>
+        </div>
+        <div id="pass-preview" class="pass-preview" aria-live="polite"></div>
+        <p class="preview-caption">1080 × 1350 px <span aria-hidden="true">·</span> 4:5 pass with unique QR verification</p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
