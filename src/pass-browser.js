@@ -134,7 +134,7 @@ export async function generateBrowserPass({ name, organization, file, photoX, ph
   return { registrationId, svg };
 }
 
-export async function downloadSvgAsPng(svg, filename) {
+export async function svgToPngBlob(svg) {
   const svgBlob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
   const url = URL.createObjectURL(svgBlob);
   try {
@@ -148,12 +148,23 @@ export async function downloadSvgAsPng(svg, filename) {
     canvas.width = 1080;
     canvas.height = 1350;
     canvas.getContext("2d").drawImage(img, 0, 0, 1080, 1350);
-    const pngUrl = canvas.toDataURL("image/png");
+    return await new Promise((resolve, reject) => {
+      canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("Could not render PNG."))), "image/png");
+    });
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+export async function downloadSvgAsPng(svg, filename) {
+  const pngBlob = await svgToPngBlob(svg);
+  const pngUrl = URL.createObjectURL(pngBlob);
+  try {
     const link = document.createElement("a");
     link.href = pngUrl;
     link.download = filename;
     link.click();
   } finally {
-    URL.revokeObjectURL(url);
+    URL.revokeObjectURL(pngUrl);
   }
 }

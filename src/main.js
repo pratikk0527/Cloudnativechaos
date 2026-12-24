@@ -43,22 +43,22 @@ if (route === "/admin") {
   let localPass = null;
   let currentAttendee = null;
 
-  function buildLinkedInPostText(attendee) {
-    const orgLine = attendee?.organization ? ` (${attendee.organization})` : "";
-    const passLine = attendee?.registrationId ? `Pass ID: ${attendee.registrationId}\n` : "";
-    const siteUrl = window.location.origin;
+  function buildLinkedInPostText() {
     return [
-      `Excited to share that I've generated my official participant pass for Cloudnativechaos: From Classroom to Production! 🚀`,
+      `I’m pleased to share that I will be participating in From Classroom to Production, a community event on bridging the gap between learning and real-world cloud engineering.`,
       ``,
-      `Attendee: ${attendee?.name || "Participant"}${orgLine}`,
-      `${passLine}📅 04 January 2027 · 10:00 AM – 03:00 PM`,
-      `📍 McDonald's, Kothrud Depot · Pune, Maharashtra`,
+      `I look forward to learning from the community and understanding how cloud applications move from academic concepts to production.`,
       ``,
-      `Co-hosted by AWS Student Builder Group (AWS SBG) & Cloud Native Chaos Pune, with XchangeHub as our Official Streaming Partner.`,
-      `Get your pass: ${siteUrl}/pass`,
-      `Virtual RSVP: https://app.xchangehub.in/?event=75a29de6-45e4-4232-942e-04ff5e5b736b`,
+      `Date: Monday, 4 January 2027`,
+      `Time: 10:00 AM – 3:00 PM IST`,
+      `Venue: McDonald's, Kothrud Depot, Pune`,
       ``,
-      `#CloudNativeChaos #FromClassroomToProduction #AWSSBG #CloudNative #XchangeHub #PuneTech`,
+      `Organized by: AWS Student Builder Group`,
+      `Community Partner: Cloud Native Chaos Pune`,
+      `Venue Partner: McDonald's`,
+      `Streaming Partner: XchangeHub`,
+      ``,
+      `#FromClassroomToProduction #AWSStudentBuilderGroup #CloudNativeChaosPune #CloudComputing #Serverless #Pune`,
     ].join("\n");
   }
 
@@ -166,15 +166,44 @@ if (route === "/admin") {
   });
   printButton.addEventListener("click", () => window.print());
   linkedinButton.addEventListener("click", async () => {
-    const postText = buildLinkedInPostText(currentAttendee);
+    const postText = buildLinkedInPostText();
+    const filename = `${currentAttendee?.registrationId || "cloudnativechaos-pass"}.png`;
+    linkedinButton.disabled = true;
     try {
-      await navigator.clipboard?.writeText(postText);
-      message.textContent = "LinkedIn post description copied! Opening LinkedIn—attach your downloaded pass PNG.";
-    } catch {
-      message.textContent = "Opening LinkedIn with your auto-generated post description.";
+      await navigator.clipboard?.writeText(postText).catch(() => {});
+      let pngBlob;
+      if (localPass) {
+        const { svgToPngBlob } = await import("./pass-browser.js");
+        pngBlob = await svgToPngBlob(localPass.svg);
+      } else {
+        const res = await fetch("/api/me/pass.png");
+        if (res.ok) pngBlob = await res.blob();
+      }
+      if (pngBlob) {
+        const file = new File([pngBlob], filename, { type: "image/png" });
+        if (navigator.canShare?.({ files: [file] })) {
+          await navigator.share({ files: [file], text: postText, title: "Cloudnativechaos Event Pass" });
+          message.textContent = "Shared your pass image and LinkedIn post description.";
+          return;
+        }
+        const url = URL.createObjectURL(pngBlob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        link.click();
+        URL.revokeObjectURL(url);
+      }
+      message.textContent = "Pass PNG downloaded & LinkedIn description copied! Attach the downloaded PNG image in LinkedIn before posting.";
+      const shareUrl = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(postText)}`;
+      window.open(shareUrl, "_blank", "noopener,noreferrer");
+    } catch (error) {
+      if (error?.name !== "AbortError") {
+        const shareUrl = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(postText)}`;
+        window.open(shareUrl, "_blank", "noopener,noreferrer");
+      }
+    } finally {
+      linkedinButton.disabled = false;
     }
-    const shareUrl = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(postText)}`;
-    window.open(shareUrl, "_blank", "noopener,noreferrer");
   });
 
   fetch("/api/me")
