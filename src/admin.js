@@ -3,9 +3,13 @@ import { Html5Qrcode } from "html5-qrcode";
 const shell = document.querySelector(".generator");
 shell.classList.add("admin-shell");
 shell.innerHTML = `
+  <div class="ev-backdrop" aria-hidden="true">
+    <canvas id="ev-3d-canvas"></canvas>
+    <div class="ev-cursor-light"></div>
+  </div>
   <section class="admin-page">
-    <header class="admin-header">
-      <a href="/" class="brand-lockup"><img src="/assets/brand/aws.png" alt="AWS" /><img src="/assets/brand/tag.png" alt="Cloudnativechaos — From Classroom to Production" /></a>
+    <header class="admin-header ev-glass">
+      <a href="/" class="brand-lockup"><img src="/assets/brand/cnc-header.jpg" alt="Cloud Native Chaos Pune" /><img src="/assets/brand/tag.png" alt="Cloudnativechaos — From Classroom to Production" /></a>
       <a href="/" class="admin-back">← Event page</a>
     </header>
     <div id="admin-content" aria-live="polite"></div>

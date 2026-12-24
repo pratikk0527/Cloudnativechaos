@@ -7,10 +7,16 @@ const generatorMain = document.querySelector(".generator");
 if (route === "/admin") {
   landingRoot.hidden = true;
   generatorMain.hidden = false;
-  import("./admin.js").catch((error) => {
-    console.error("Could not load the organizer dashboard.", error);
-    generatorMain.textContent = "The organizer dashboard could not be loaded.";
-  });
+  import("./admin.js")
+    .then(() => import("./landing.js"))
+    .then(({ initIsometric3DBackdrop, initCursorAnimations }) => {
+      initIsometric3DBackdrop(generatorMain);
+      initCursorAnimations(generatorMain);
+    })
+    .catch((error) => {
+      console.error("Could not load the organizer dashboard.", error);
+      generatorMain.textContent = "The organizer dashboard could not be loaded.";
+    });
 } else if (route === "/pass") {
   landingRoot.hidden = true;
   generatorMain.hidden = false;
