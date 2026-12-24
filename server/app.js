@@ -94,7 +94,7 @@ function attendeeQuery(db, id) {
 export function createApp({
   db = openDatabase(),
   storageDir = process.env.EVENT_PASS_UPLOADS || "data/uploads",
-  publicBaseUrl = process.env.PUBLIC_BASE_URL || "",
+  publicBaseUrl = process.env.PUBLIC_BASE_URL || process.env.RENDER_EXTERNAL_URL || "",
   production = process.env.NODE_ENV === "production",
   sessionSecret = process.env.SESSION_SECRET || (production ? "" : randomBytes(32).toString("hex")),
   frontendMiddleware,
