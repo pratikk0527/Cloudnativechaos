@@ -167,7 +167,10 @@ if (route === "/admin") {
   printButton.addEventListener("click", () => window.print());
   linkedinButton.addEventListener("click", async () => {
     const postText = buildLinkedInPostText();
+    const shareUrl = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(postText)}`;
     const filename = `${currentAttendee?.registrationId || "cloudnativechaos-pass"}.png`;
+    // Open the tab synchronously during the click gesture so popup blockers don't block it after await
+    const linkedinTab = window.open("about:blank", "_blank");
     linkedinButton.disabled = true;
     try {
       await navigator.clipboard?.writeText(postText).catch(() => {});
@@ -180,26 +183,26 @@ if (route === "/admin") {
         if (res.ok) pngBlob = await res.blob();
       }
       if (pngBlob) {
-        const file = new File([pngBlob], filename, { type: "image/png" });
-        if (navigator.canShare?.({ files: [file] })) {
-          await navigator.share({ files: [file], text: postText, title: "Cloudnativechaos Event Pass" });
-          message.textContent = "Shared your pass image and LinkedIn post description.";
-          return;
-        }
         const url = URL.createObjectURL(pngBlob);
         const link = document.createElement("a");
         link.href = url;
         link.download = filename;
         link.click();
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
       message.textContent = "Pass PNG downloaded & LinkedIn description copied! Attach the downloaded PNG image in LinkedIn before posting.";
-      const shareUrl = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(postText)}`;
-      window.open(shareUrl, "_blank", "noopener,noreferrer");
-    } catch (error) {
-      if (error?.name !== "AbortError") {
-        const shareUrl = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(postText)}`;
-        window.open(shareUrl, "_blank", "noopener,noreferrer");
+      if (linkedinTab && !linkedinTab.closed) {
+        linkedinTab.opener = null;
+        linkedinTab.location.href = shareUrl;
+      } else {
+        window.location.assign(shareUrl);
+      }
+    } catch {
+      if (linkedinTab && !linkedinTab.closed) {
+        linkedinTab.opener = null;
+        linkedinTab.location.href = shareUrl;
+      } else {
+        window.location.assign(shareUrl);
       }
     } finally {
       linkedinButton.disabled = false;
