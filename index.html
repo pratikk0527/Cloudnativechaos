@@ -11,10 +11,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <main class="generator">
-      <section class="editor" aria-labelledby="page-title">
+    <div id="landing-root"></div>
+    <main class="generator" hidden>
+      <div class="ev-backdrop" aria-hidden="true">
+        <canvas id="ev-3d-canvas"></canvas>
+        <div class="ev-cursor-light"></div>
+      </div>
+      <section class="editor ev-glass" aria-labelledby="page-title">
+        <a class="back-event-link" href="/">← Back to event</a>
         <div class="home-brand" aria-label="Cloudnativechaos">
-          <img src="/assets/brand/aws.png" alt="AWS" />
+          <img src="/assets/brand/cnc-header.jpg" alt="Cloud Native Chaos Pune" />
           <img src="/assets/brand/tag.png" alt="Cloudnativechaos — From Classroom to Production" />
         </div>
         <p class="eyebrow">CLOUDNATIVECHAOS <span></span> PUNE 2027</p>
@@ -51,10 +57,9 @@
 
         <p class="privacy-note"><span aria-hidden="true">●</span> Your registration is stored securely to keep your pass available after refresh.</p>
         <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
-        <a class="admin-link" href="/admin">Organizer sign in <span aria-hidden="true">↗</span></a>
       </section>
 
-      <section class="preview-section" aria-labelledby="preview-title" hidden>
+      <section class="preview-section ev-glass" aria-labelledby="preview-title" hidden>
         <div class="preview-heading">
           <div>
             <p class="eyebrow">PASS PREVIEW</p>
@@ -63,6 +68,7 @@
           <div class="preview-actions">
             <button id="download-pass" class="download-button" type="button" disabled>Download PNG</button>
             <button id="print-pass" class="print-button" type="button" disabled>Print</button>
+            <button id="new-pass" class="print-button" type="button" hidden>Create another</button>
           </div>
         </div>
         <div id="pass-preview" class="pass-preview" aria-live="polite"></div>

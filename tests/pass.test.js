@@ -29,8 +29,8 @@ test("updated pass SVG preserves the 4:5 design, supplied logos, crop portrait, 
   const svg = await renderPassSvg(pass);
   const qrSvg = await QRCode.toString(qrUrl, {
     type: "svg",
-    width: 104,
-    margin: 1,
+    width: 132,
+    margin: 2,
     errorCorrectionLevel: "M",
     color: { dark: "#101827", light: "#FFFFFF" },
   });
@@ -49,9 +49,27 @@ test("updated pass SVG preserves the 4:5 design, supplied logos, crop portrait, 
   assert.match(svg, /STREAMING PARTNER/);
   assert.match(svg, /clip-path="url\(#photo-clip\)"/);
   assert.match(svg, /CNC-2027-44444444-4444-4444-8444-444444444444/);
-  assert.ok(svg.includes(qrSvg.replace("<svg ", '<svg x="844" y="749" ')));
+  assert.ok(svg.includes(qrSvg.replace("<svg ", '<svg x="812" y="766" ')));
+  assert.match(svg, /<rect x="800" y="754" width="156" height="156" rx="14" fill="#fff"/);
+  assert.equal((svg.match(/preserveAspectRatio="xMidYMid meet"/g) || []).length, 6);
   assert.doesNotMatch(svg, /ada@example\.com/);
   assert.doesNotMatch(svg, /opaque-verification-token/);
   assert.doesNotMatch(svg, /NOT PROVIDED/);
-  assert.doesNotMatch(svg, /ada@example\.com/);
+});
+
+test("attendee names scale to one line within the QR-safe area without changing identity", async () => {
+  const renderName = (name) => renderPassSvg(createPassRecord({
+    full_name: name,
+    registration_id: "CNC-2027-77777777-7777-4777-8777-777777777777",
+  }, { qrUrl }));
+  const shortSvg = await renderName("Mai Chen");
+  const longSvg = await renderName("A".repeat(80));
+  const nameFontSize = (svg) => Number(svg.match(/<text x="428" y="810"[^>]*font-size="([\d.]+)"/)?.[1]);
+
+  assert.equal(nameFontSize(shortSvg), 52);
+  assert.equal(nameFontSize(longSvg), 14);
+  assert.match(shortSvg, /CNC-2027-77777777-7777-4777-8777-777777777777/);
+  assert.match(longSvg, /CNC-2027-77777777-7777-4777-8777-777777777777/);
+  assert.match(shortSvg, /<rect x="800" y="754" width="156" height="156"/);
+  assert.match(longSvg, /<rect x="800" y="754" width="156" height="156"/);
 });
