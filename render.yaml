@@ -2,20 +2,12 @@ services:
   - type: web
     name: cloudnativechaos-event-pass
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm ci && npm run build
     startCommand: npm start
-    disk:
-      name: event-pass-data
-      mountPath: /app/data
-      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
-      - key: EVENT_PASS_DB
-        value: /app/data/event-pass.sqlite
-      - key: EVENT_PASS_UPLOADS
-        value: /app/data/uploads
       - key: SESSION_SECRET
         generateValue: true
       - key: PUBLIC_BASE_URL
