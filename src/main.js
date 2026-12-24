@@ -39,11 +39,16 @@ if (route === "/admin") {
   const photoX = document.querySelector("#photo-x");
   const photoY = document.querySelector("#photo-y");
   let photoUrl = "";
+  let localPass = null;
 
-  function showPass() {
+  function showPass(svgMarkup = "") {
     const image = document.createElement("img");
     image.alt = "Your Cloudnativechaos event pass";
-    image.src = `/api/me/pass.svg?v=${Date.now()}`;
+    if (svgMarkup) {
+      image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgMarkup)}`;
+    } else {
+      image.src = `/api/me/pass.svg?v=${Date.now()}`;
+    }
     preview.replaceChildren(image);
     downloadButton.disabled = false;
     printButton.disabled = false;
@@ -94,8 +99,27 @@ if (route === "/admin") {
     generateButton.textContent = "Saving your registration…";
     try {
       const response = await fetch("/api/register", { method: "POST", body: new FormData(form) });
+      const contentType = response.headers.get("content-type") || "";
+      if (response.status === 404 || !contentType.includes("application/json")) {
+        const { generateBrowserPass } = await import("./pass-browser.js");
+        const name = document.querySelector("#attendee-name").value.trim();
+        const organization = document.querySelector("#attendee-organization").value.trim();
+        localPass = await generateBrowserPass({
+          name,
+          organization,
+          file: photoInput.files[0],
+          photoX: photoX.value,
+          photoY: photoY.value,
+        });
+        form.hidden = true;
+        document.querySelector(".privacy-note").hidden = true;
+        message.textContent = `Pass ${localPass.registrationId} is ready for ${name}.`;
+        showPass(localPass.svg);
+        return;
+      }
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Registration could not be completed.");
+      localPass = null;
       form.hidden = true;
       document.querySelector(".privacy-note").hidden = true;
       message.textContent = `You're registered, ${result.attendee.name}. Pass ${result.attendee.registrationId} is ready.`;
@@ -108,13 +132,20 @@ if (route === "/admin") {
     }
   });
 
-  downloadButton.addEventListener("click", () => {
+  downloadButton.addEventListener("click", async () => {
+    if (localPass) {
+      const { downloadSvgAsPng } = await import("./pass-browser.js");
+      await downloadSvgAsPng(localPass.svg, `${localPass.registrationId}.png`);
+      return;
+    }
     window.location.assign("/api/me/pass.png?download=1");
   });
   printButton.addEventListener("click", () => window.print());
 
   fetch("/api/me")
     .then(async (response) => {
+      const contentType = response.headers.get("content-type") || "";
+      if (response.status === 404 || !contentType.includes("application/json")) return { attendee: null };
       if (!response.ok) throw new Error("Could not load your registration.");
       return response.json();
     })
