@@ -1,17 +1,32 @@
 import "./styles.css";
 
-if (window.location.pathname.replace(/\/+$/, "") === "/admin") {
+const route = window.location.pathname.replace(/\/+$/, "") || "/";
+const landingRoot = document.querySelector("#landing-root");
+const generatorMain = document.querySelector(".generator");
+
+if (route === "/admin") {
+  landingRoot.hidden = true;
+  generatorMain.hidden = false;
   import("./admin.js").catch((error) => {
     console.error("Could not load the organizer dashboard.", error);
-    document.querySelector(".generator").textContent = "The organizer dashboard could not be loaded.";
+    generatorMain.textContent = "The organizer dashboard could not be loaded.";
   });
-} else {
+} else if (route === "/pass") {
+  landingRoot.hidden = true;
+  generatorMain.hidden = false;
+  import("./landing.js")
+    .then(({ initIsometric3DBackdrop, initCursorAnimations }) => {
+      initIsometric3DBackdrop(generatorMain);
+      initCursorAnimations(generatorMain);
+    })
+    .catch(() => {});
   const form = document.querySelector("#attendee-form");
   const preview = document.querySelector("#pass-preview");
   const message = document.querySelector("#form-message");
   const generateButton = form.querySelector('button[type="submit"]');
   const downloadButton = document.querySelector("#download-pass");
   const printButton = document.querySelector("#print-pass");
+  const newPassButton = document.querySelector("#new-pass");
   const photoInput = document.querySelector("#attendee-photo");
   const photoControls = document.querySelector("#photo-controls");
   const photoPreview = document.querySelector("#photo-preview");
@@ -26,8 +41,20 @@ if (window.location.pathname.replace(/\/+$/, "") === "/admin") {
     preview.replaceChildren(image);
     downloadButton.disabled = false;
     printButton.disabled = false;
+    newPassButton.hidden = false;
     document.querySelector(".preview-section").hidden = false;
   }
+
+  newPassButton.addEventListener("click", () => {
+    form.reset();
+    if (photoUrl) URL.revokeObjectURL(photoUrl);
+    photoUrl = "";
+    photoControls.hidden = true;
+    form.hidden = false;
+    document.querySelector(".privacy-note").hidden = false;
+    message.textContent = "";
+    document.querySelector("#attendee-name").focus();
+  });
 
   function updatePhotoPosition() {
     photoPreview.style.objectPosition = `${photoX.value}% ${photoY.value}%`;
@@ -97,5 +124,13 @@ if (window.location.pathname.replace(/\/+$/, "") === "/admin") {
     })
     .catch(() => {
       message.textContent = "Registration status could not be loaded. Refresh to try again.";
+    });
+} else {
+  generatorMain.hidden = true;
+  import("./landing.js")
+    .then(({ renderLandingPage }) => renderLandingPage(landingRoot))
+    .catch((error) => {
+      console.error("Could not load the event landing page.", error);
+      landingRoot.textContent = "The event page could not be loaded.";
     });
 }

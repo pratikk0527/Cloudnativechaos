@@ -102,12 +102,12 @@ test("registration persists a private photo and stable server-issued pass across
   const qrUrl = `https://passes.example/verify/${row.qr_token}`;
   const expectedQr = await QRCode.toString(qrUrl, {
     type: "svg",
-    width: 104,
-    margin: 1,
+    width: 132,
+    margin: 2,
     errorCorrectionLevel: "M",
     color: { dark: "#101827", light: "#FFFFFF" },
   });
-  assert.ok(svg.includes(expectedQr.replace("<svg ", '<svg x="844" y="749" ')));
+  assert.ok(svg.includes(expectedQr.replace("<svg ", '<svg x="812" y="766" ')));
   assert.match(svg, new RegExp(row.registration_id));
   assert.doesNotMatch(svg, /Ada@Example\.com/);
 
