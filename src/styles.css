@@ -362,3 +362,47 @@ button:disabled { cursor: not-allowed; opacity: .46; }
   .generator .ev-backdrop { display: none; }
   .generator:not(.admin-shell) .preview-section { padding: 0; border: 0; background: transparent; box-shadow: none; }
 }
+
+/* Unified 3D glassmorphic theme for /admin organizer dashboard */
+.admin-shell { position: relative; color: #1c1917; }
+.admin-shell .admin-page { position: relative; z-index: 1; color: #1c1917; }
+.admin-shell .admin-header { padding: 12px 18px; border-radius: 18px; margin-bottom: 32px; }
+.admin-shell .brand-lockup img:first-child { width: 52px; height: 52px; padding: 4px; border-radius: 12px; background: #fff; border: 1px solid rgba(28, 25, 23, .1); object-fit: contain; box-shadow: 0 4px 12px rgba(28, 25, 23, .08); }
+.admin-shell .admin-back { color: #57534e; font-weight: 600; text-decoration: none; }
+.admin-shell .admin-back:hover { color: #e85d04; }
+.admin-shell .eyebrow { color: #b45309; }
+.admin-shell .admin-login,
+.admin-shell .stats-grid article,
+.admin-shell .scanner-panel,
+.admin-shell .attendees-panel { background: rgba(255, 252, 248, .76); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border: 1px solid rgba(28, 25, 23, .11); box-shadow: 0 16px 36px rgba(41, 37, 36, .08), inset 0 1px 0 rgba(255, 255, 255, .92); color: #1c1917; }
+.admin-shell .admin-login h1,
+.admin-shell .dashboard-title h1,
+.admin-shell .stats-grid strong,
+.admin-shell .scanner-panel h2,
+.admin-shell .attendees-heading h2 { color: #1c1917; }
+.admin-shell .admin-login > p:not(.eyebrow),
+.admin-shell .scanner-panel p,
+.admin-shell .attendees-heading p,
+.admin-shell .stats-grid span,
+.admin-shell .table-wrap th { color: #57534e; }
+.admin-shell .table-wrap td { color: #1c1917; border-color: rgba(28, 25, 23, .09); }
+.admin-shell .table-wrap th { border-color: rgba(28, 25, 23, .14); }
+.admin-shell form label,
+.admin-shell .edit-form label { color: #1c1917; }
+.admin-shell input,
+.admin-shell select,
+.admin-shell .small-action { color: #1c1917; background: rgba(255, 255, 255, .92); border-color: rgba(28, 25, 23, .16); }
+.admin-shell input:focus,
+.admin-shell select:focus { border-color: #e85d04; box-shadow: 0 0 0 3px rgba(232, 93, 4, .16); }
+.admin-shell .generate-button,
+.admin-shell .download-button { background: linear-gradient(180deg, #ff9900 0%, #e85d04 100%); border-color: #e85d04; color: #fff; box-shadow: 0 4px 0 #9a3412, 0 10px 22px rgba(232, 93, 4, .25); }
+.admin-shell .generate-button:hover,
+.admin-shell .download-button:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #9a3412, 0 14px 26px rgba(232, 93, 4, .32); }
+.admin-shell .print-button { background: #fff; color: #1c1917; border-color: rgba(28, 25, 23, .18); }
+.admin-shell .print-button:hover,
+.admin-shell .small-action:hover { border-color: #e85d04; }
+.admin-shell .status-badge.active { color: #0f766e; background: #e6f4f1; }
+.admin-shell .attendee-dialog { background: rgba(253, 248, 242, .96); backdrop-filter: blur(22px); border: 1px solid rgba(28, 25, 23, .14); color: #1c1917; box-shadow: 0 28px 64px rgba(28, 25, 23, .28); }
+.admin-shell .detail-copy p { color: #57534e; }
+.admin-shell .detail-copy .detail-name { color: #1c1917; }
+.admin-shell .dialog-close { background: #fff; color: #1c1917; border-color: rgba(28, 25, 23, .16); }
