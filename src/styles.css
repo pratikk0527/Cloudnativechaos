@@ -332,8 +332,33 @@ button:disabled { cursor: not-allowed; opacity: .46; }
 }
 
 @media (max-width: 600px) {
+  .ev-page { padding: 14px 14px 44px; overflow-x: clip; }
+  .ev-nav { top: 8px; flex-direction: column; align-items: stretch; gap: 12px; padding: 12px 14px; }
+  .ev-brand { justify-content: center; }
+  .ev-nav-links { justify-content: center; gap: 10px 14px; }
+  .ev-nav-links .ev-btn-primary { width: 100%; justify-content: center; }
+  .ev-hero { padding: 26px 0 34px; gap: 28px; }
+  .ev-hero h1 { font-size: clamp(38px, 10vw, 50px); }
   .ev-facts { grid-template-columns: 1fr; }
+  .ev-hero-cta, .ev-bottom-actions { flex-direction: column; align-items: stretch; }
+  .ev-btn-primary, .ev-btn-glass { width: 100%; justify-content: center; }
+  .ev-stage { padding: 8px; }
+  .ev-cube-a { width: 48px; height: 48px; top: 0; right: 0; }
+  .ev-cube-b { width: 40px; height: 40px; bottom: 0; left: 0; }
+  .ev-pass-3d { padding: 12px; }
+  .ev-pass-card { padding: 16px; gap: 14px; }
+  .ev-pass-hero-text h2 { font-size: 30px; }
+  .ev-stream-card { padding: 20px; gap: 22px; }
+  .ev-stream-logo { width: 112px; height: 112px; padding: 12px; }
   .ev-partners-grid { grid-template-columns: 1fr; }
+  .ev-bottom-cta { padding: 22px; }
+  .ev-footer { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .generator { padding: 18px 14px 36px; gap: 22px; }
+  .generator:not(.admin-shell) .editor,
+  .generator:not(.admin-shell) .preview-section { padding: 18px; border-radius: 18px; max-width: 100%; }
+  .preview-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .preview-actions button { width: 100%; }
+  .admin-shell .admin-header { flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
 }
 
 /* Unified 3D glassmorphic theme for /pass generator page (does not alter SVG pass design) */
