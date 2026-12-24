@@ -1,0 +1,30 @@
+node_modules/
+dist/
+
+# Local runtime data, databases, and attendee photo uploads
+data/
+uploads/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+
+# Local environment files, credentials, and signing keys
+.env
+.env.*
+secrets/
+credentials/
+*.secret
+*.credentials
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Temporary files and local logs
+*.tmp
+*.temp
+*.swp
+*.bak
+*.log
+.DS_Store
